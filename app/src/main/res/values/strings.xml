@@ -4,6 +4,7 @@
     <string name="high">High</string>
     <string name="medium">Medium</string>
     <string name="low">Low</string>
+    <string name="off">Off</string>
     <string name="slider_content_description">Flashlight intensity</string>
     <string name="torch_unavailable">No flashlight is available on this device.</string>
     <string name="torch_error">Could not control the flashlight.</string>

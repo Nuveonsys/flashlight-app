@@ -10,6 +10,8 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 
 public class IntensitySlider extends View {
+    public static final float OFF_ZONE = 0.05f;
+
     public interface OnPositionChangedListener {
         void onPositionChanged(float position);
     }
@@ -69,13 +71,19 @@ public class IntensitySlider extends View {
         boolean changed = this.position != clamped;
         boolean wasActive = active;
         this.position = clamped;
-        active = true;
+        active = clamped > OFF_ZONE;
         if (changed || !wasActive) {
             invalidate();
             if (listener != null) {
                 listener.onPositionChanged(clamped);
             }
         }
+    }
+
+    public void restorePosition(float position) {
+        this.position = Math.max(0f, Math.min(1f, position));
+        active = false;
+        invalidate();
     }
 
     public void setActive(boolean active) {
@@ -112,17 +120,19 @@ public class IntensitySlider extends View {
         }
         float x = trackX();
         float thumbY = thumbY();
+        boolean illuminated = active && position > OFF_ZONE;
         canvas.drawLine(x, top, x, bottom, trackPaint);
-        if (active) {
+        if (illuminated) {
             canvas.drawLine(x, bottom, x, thumbY, activePaint);
         }
+        drawLabel(canvas, getResources().getString(R.string.off), OFF_ZONE / 2f, x, top, bottom);
         drawLabel(canvas, getResources().getString(R.string.high), 5f / 6f, x, top, bottom);
         drawLabel(canvas, getResources().getString(R.string.medium), 0.5f, x, top, bottom);
         drawLabel(canvas, getResources().getString(R.string.low), 1f / 6f, x, top, bottom);
         thumbPaint.setStyle(Paint.Style.FILL);
-        thumbPaint.setColor(getResources().getColor(active ? R.color.text_primary : R.color.thumb_off, getContext().getTheme()));
+        thumbPaint.setColor(getResources().getColor(illuminated ? R.color.text_primary : R.color.thumb_off, getContext().getTheme()));
         canvas.drawCircle(x, thumbY, 20 * density, thumbPaint);
-        if (!active) {
+        if (!illuminated) {
             thumbPaint.setStyle(Paint.Style.STROKE);
             thumbPaint.setStrokeWidth(2 * density);
             thumbPaint.setColor(getResources().getColor(R.color.text_secondary, getContext().getTheme()));
@@ -158,7 +168,6 @@ public class IntensitySlider extends View {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
                 updateFromY(event.getY());
-                setActive(true);
                 return true;
             case MotionEvent.ACTION_MOVE:
                 updateFromY(event.getY());

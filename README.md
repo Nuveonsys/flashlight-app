@@ -2,8 +2,10 @@
 
 A minimal Android flashlight app with a dark interface.
 
-- Continuous vertical slider with Low, Medium, and High intensity zones
+- Continuous vertical slider with Off, Low, Medium, and High zones
 - Torch turns off when the app is backgrounded
+- Slider position is restored after restart
+- Simplified Chinese interface
 - Requires Android 13 or newer
 
 ## Build
@@ -12,7 +14,7 @@ A minimal Android flashlight app with a dark interface.
 ./gradlew assembleDebug
 ```
 
-The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APKs are generated at `app/build/outputs/apk/debug/`.
 
 ## Release builds
 
@@ -24,4 +26,8 @@ Release builds use R8 and resource shrinking. ABI-specific APKs and a universal 
 
 ## Install
 
-An installable debug-signed APK is included at `apk/flashlight.apk`.
+**[Download the debug-signed APK / 下载 debug-signé APK](apk/flashlight.apk)**
+
+## 中文
+
+滑块底部可以手动关灯，应用会记住滑块位置，并提供简体中文界面。
