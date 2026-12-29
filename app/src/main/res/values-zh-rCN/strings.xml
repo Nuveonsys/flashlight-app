@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">手电筒</string>
+    <string name="high">高</string>
+    <string name="medium">中</string>
+    <string name="low">低</string>
+    <string name="off">关</string>
+    <string name="slider_content_description">手电筒亮度</string>
+    <string name="torch_unavailable">此设备没有可用的手电筒。</string>
+    <string name="torch_error">无法控制手电筒。</string>
+</resources>
