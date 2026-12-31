@@ -2,7 +2,9 @@ package com.nuveonsys.flashlight;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Shader;
 import android.os.Bundle;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
@@ -44,15 +46,15 @@ public class IntensitySlider extends View {
         density = getResources().getDisplayMetrics().density;
         trackPaint.setColor(getResources().getColor(R.color.track, getContext().getTheme()));
         trackPaint.setStyle(Paint.Style.STROKE);
-        trackPaint.setStrokeWidth(8 * density);
+        trackPaint.setStrokeWidth(6 * density);
         trackPaint.setStrokeCap(Paint.Cap.ROUND);
-        activePaint.setColor(getResources().getColor(R.color.text_primary, getContext().getTheme()));
+        activePaint.setColor(getResources().getColor(R.color.fire_low, getContext().getTheme()));
         activePaint.setStyle(Paint.Style.STROKE);
-        activePaint.setStrokeWidth(8 * density);
+        activePaint.setStrokeWidth(10 * density);
         activePaint.setStrokeCap(Paint.Cap.ROUND);
         thumbPaint.setStyle(Paint.Style.FILL);
         textPaint.setColor(getResources().getColor(R.color.text_secondary, getContext().getTheme()));
-        textPaint.setTextSize(16 * getResources().getDisplayMetrics().scaledDensity);
+        textPaint.setTextSize(18 * getResources().getDisplayMetrics().scaledDensity);
         textPaint.setTextAlign(Paint.Align.LEFT);
         setFocusable(true);
         setClickable(true);
@@ -94,16 +96,15 @@ public class IntensitySlider extends View {
     }
 
     private float trackX() {
-        float available = getWidth() - getPaddingLeft() - getPaddingRight();
-        return getPaddingLeft() + available * 0.3f;
+        return (getPaddingLeft() + getWidth() - getPaddingRight()) / 2f;
     }
 
     private float trackTop() {
-        return getPaddingTop() + 40 * density;
+        return getPaddingTop() + (getHeight() - getPaddingTop() - getPaddingBottom()) * 0.15f;
     }
 
     private float trackBottom() {
-        return getHeight() - getPaddingBottom() - 40 * density;
+        return getPaddingTop() + (getHeight() - getPaddingTop() - getPaddingBottom()) * 0.85f;
     }
 
     private float thumbY() {
@@ -120,23 +121,27 @@ public class IntensitySlider extends View {
         }
         float x = trackX();
         float thumbY = thumbY();
+        float offY = bottom - OFF_ZONE * (bottom - top);
         boolean illuminated = active && position > OFF_ZONE;
         canvas.drawLine(x, top, x, bottom, trackPaint);
-        if (illuminated) {
-            canvas.drawLine(x, bottom, x, thumbY, activePaint);
+        if (illuminated && thumbY < offY) {
+            int lowColor = getResources().getColor(R.color.fire_low, getContext().getTheme());
+            int highColor = getResources().getColor(R.color.fire_high, getContext().getTheme());
+            activePaint.setShader(new LinearGradient(x, offY, x, thumbY, lowColor, highColor, Shader.TileMode.CLAMP));
+            canvas.drawLine(x, offY, x, thumbY, activePaint);
         }
         drawLabel(canvas, getResources().getString(R.string.off), OFF_ZONE / 2f, x, top, bottom);
         drawLabel(canvas, getResources().getString(R.string.high), 5f / 6f, x, top, bottom);
         drawLabel(canvas, getResources().getString(R.string.medium), 0.5f, x, top, bottom);
         drawLabel(canvas, getResources().getString(R.string.low), 1f / 6f, x, top, bottom);
         thumbPaint.setStyle(Paint.Style.FILL);
-        thumbPaint.setColor(getResources().getColor(illuminated ? R.color.text_primary : R.color.thumb_off, getContext().getTheme()));
-        canvas.drawCircle(x, thumbY, 20 * density, thumbPaint);
+        thumbPaint.setColor(getResources().getColor(illuminated ? R.color.fire_high : R.color.thumb_off, getContext().getTheme()));
+        canvas.drawCircle(x, thumbY, 22 * density, thumbPaint);
         if (!illuminated) {
             thumbPaint.setStyle(Paint.Style.STROKE);
             thumbPaint.setStrokeWidth(2 * density);
             thumbPaint.setColor(getResources().getColor(R.color.text_secondary, getContext().getTheme()));
-            canvas.drawCircle(x, thumbY, 20 * density, thumbPaint);
+            canvas.drawCircle(x, thumbY, 22 * density, thumbPaint);
         }
     }
 

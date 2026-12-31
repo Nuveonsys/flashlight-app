@@ -1,11 +1,12 @@
 # Flashlight
 
-A minimal Android flashlight app with a dark interface.
+A minimal Android flashlight app with a subtle night-blue interface.
 
-- Continuous vertical slider with Off, Low, Medium, and High zones
+- Adaptive classical flashlight icon
+- Centered slider with a continuous orange-yellow fire gradient and Chinese intensity labels
+- Continuous torch lighting without pulsing
+- Manual Off zone and saved slider position
 - Torch turns off when the app is backgrounded
-- Slider position is restored after restart
-- Simplified Chinese interface
 - Requires Android 13 or newer
 
 ## Build
@@ -30,4 +31,4 @@ Release builds use R8 and resource shrinking. ABI-specific APKs and a universal 
 
 ## 中文
 
-滑块底部可以手动关灯，应用会记住滑块位置，并提供简体中文界面。
+界面采用夜蓝背景、居中火焰渐变滑块和中文亮度标签，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。
