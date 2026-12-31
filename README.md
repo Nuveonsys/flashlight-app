@@ -11,6 +11,8 @@ A minimal Android flashlight app with a subtle night-blue interface.
 
 ## Build
 
+**[Download the debug-signed APK directly / 直接下载调试签名 APK](https://raw.githubusercontent.com/Nuveonsys/flashlight-app/main/apk/flashlight.apk)**
+
 ```bash
 ./gradlew assembleDebug
 ```
