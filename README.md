@@ -1,12 +1,13 @@
 # Flashlight
 
-A minimal Android flashlight app with a large central torch.
+A minimal Android flashlight app with one central torch.
 
-- Large top-oriented torch button in the center
+- Single SVG torch button in the center
+- Top ON/OFF indicator
 - Torch turns on when the app opens
 - Tap the torch to toggle it
 - Torch turns off when the app is backgrounded
-- No slider
+- No slider or additional text
 
 ## Privacy
 
