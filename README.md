@@ -1,13 +1,20 @@
-# Flashlight
+# Prakashit Bhavah
 
-A minimal Android flashlight app with a subtle night-blue interface.
+A privacy-focused Android flashlight app controlled by a double-chop gesture.
 
-- Realistic torch icon without a flame
-- Radial intensity dial with a progressive halo and Chinese level labels
-- Continuous torch lighting without pulsing
-- Manual Off zone and saved slider position
-- Torch turns off when the app is backgrounded
-- Requires Android 13 or newer
+- Double-chop gesture toggles the torch
+- Foreground service for background monitoring
+- Pocket protection using proximity and ambient light sensors
+- Haptic feedback on torch state changes
+- Local settings for gestures, haptics, pocket protection, sensitivity, and cooldown
+- No sensor data is stored or shared
+
+## Privacy
+
+- No camera, location, contacts, network, or analytics permissions
+- Sensor data is processed in memory only
+- Settings are stored locally with SharedPreferences
+- Android and device-specific battery policies may limit background monitoring
 
 ## Build
 
@@ -35,4 +42,4 @@ Release builds use R8 and resource shrinking. ABI-specific APKs and a universal 
 
 ## 中文
 
-图标为无火焰的真实感手电筒，位于下方中央。界面采用夜蓝渐变背景、径向强度转盘和渐变黄色光晕，带有轻微过渡动画，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。
+应用通过双 chop 手势控制手电筒，支持后台监控、口袋保护和触感反馈。传感器数据仅在内存中处理，不会存储或共享；设置仅保存在本机。
