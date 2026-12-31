@@ -27,8 +27,8 @@ Release builds use R8 and resource shrinking. ABI-specific APKs and a universal 
 
 ## Install
 
-**[Download the debug-signed APK / 下载 debug-signé APK](apk/flashlight.apk)**
+**[Download the debug-signed APK / 下载调试签名 APK](apk/flashlight.apk)**
 
 ## 中文
 
-界面采用夜蓝背景、居中火焰渐变滑块和中文亮度标签，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。
+界面采用夜蓝渐变背景、居中火焰渐变滑块和中文亮度标签，带有轻微过渡动画，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。
