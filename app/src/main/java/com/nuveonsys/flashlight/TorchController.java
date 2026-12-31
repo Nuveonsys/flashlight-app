@@ -5,18 +5,37 @@ import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 
-final class TorchController {
+public final class TorchController {
+    public interface OnTorchStateChangedListener {
+        void onTorchStateChanged(boolean enabled, boolean available);
+    }
+
     private final CameraManager cameraManager;
     private String cameraId;
     private boolean available;
-    private boolean strengthSupported;
-    private int minStrength = 1;
-    private int maxStrength = 1;
-    private int appliedStrength = -1;
-    private boolean torchOn;
-    private boolean released;
+    private boolean enabled;
+    private OnTorchStateChangedListener listener;
 
-    TorchController(Context context) {
+    private final CameraManager.TorchCallback callback = new CameraManager.TorchCallback() {
+        @Override
+        public void onTorchModeChanged(String id, boolean on) {
+            if (id.equals(cameraId)) {
+                enabled = on;
+                notifyState();
+            }
+        }
+
+        @Override
+        public void onTorchModeUnavailable(String id) {
+            if (id.equals(cameraId)) {
+                available = false;
+                enabled = false;
+                notifyState();
+            }
+        }
+    };
+
+    public TorchController(Context context) {
         cameraManager = (CameraManager) context.getSystemService(Context.CAMERA_SERVICE);
         initialize();
     }
@@ -45,85 +64,72 @@ final class TorchController {
             if (cameraId == null) {
                 cameraId = fallbackId;
             }
-            if (cameraId == null) {
-                return;
-            }
-            CameraCharacteristics characteristics = cameraManager.getCameraCharacteristics(cameraId);
-            Integer maximum = characteristics.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL);
-            Integer defaultLevel = characteristics.get(CameraCharacteristics.FLASH_INFO_STRENGTH_DEFAULT_LEVEL);
-            if (maximum != null && maximum > 1) {
-                strengthSupported = true;
-                maxStrength = maximum;
-                minStrength = defaultLevel == null ? 1 : defaultLevel;
-                if (minStrength < 1 || minStrength >= maxStrength) {
-                    minStrength = 1;
-                }
-            }
-            available = true;
+            available = cameraId != null;
+            cameraManager.registerTorchCallback(callback, null);
         } catch (CameraAccessException | SecurityException e) {
             available = false;
         }
+        notifyState();
     }
 
-    boolean isAvailable() {
+    public void setOnTorchStateChangedListener(OnTorchStateChangedListener listener) {
+        this.listener = listener;
+        notifyState();
+    }
+
+    private void notifyState() {
+        if (listener != null) {
+            listener.onTorchStateChanged(enabled, available);
+        }
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public boolean isAvailable() {
         return available;
     }
 
-    boolean isStrengthSupported() {
-        return strengthSupported;
-    }
-
-    boolean setBrightness(float fraction) {
-        if (!available || released) {
+    public boolean toggle() {
+        if (!available) {
             return false;
         }
-        fraction = Math.max(0f, Math.min(1f, fraction));
-        if (!strengthSupported) {
-            return setContinuousTorch();
-        }
-        int strength = minStrength + Math.round(fraction * (maxStrength - minStrength));
-        if (torchOn && strength == appliedStrength) {
-            return true;
-        }
-        try {
-            cameraManager.turnOnTorchWithStrengthLevel(cameraId, strength);
-            torchOn = true;
-            appliedStrength = strength;
-            return true;
-        } catch (CameraAccessException | SecurityException | IllegalArgumentException e) {
-            turnOff();
-            return false;
-        }
+        return setEnabled(!enabled);
     }
 
-    private boolean setContinuousTorch() {
-        if (torchOn) {
-            return true;
-        }
-        try {
-            cameraManager.setTorchMode(cameraId, true);
-            torchOn = true;
-            return true;
-        } catch (CameraAccessException | SecurityException | IllegalArgumentException e) {
-            turnOff();
-            return false;
-        }
+    public void turnOn() {
+        setEnabled(true);
     }
 
-    void turnOff() {
-        torchOn = false;
-        appliedStrength = -1;
+    public void turnOff() {
+        setEnabled(false);
+    }
+
+    private boolean setEnabled(boolean next) {
         if (cameraId == null) {
-            return;
+            return false;
+        }
+        if (enabled == next) {
+            return true;
         }
         try {
-            cameraManager.setTorchMode(cameraId, false);
-        } catch (CameraAccessException | SecurityException | IllegalArgumentException ignored) {
+            cameraManager.setTorchMode(cameraId, next);
+            enabled = next;
+            notifyState();
+            return true;
+        } catch (CameraAccessException | SecurityException | IllegalArgumentException e) {
+            return false;
         }
     }
 
-    void release() {
-        released = true;
-        turnOff();
+    public void close() {
+        if (cameraManager != null) {
+            try {
+                cameraManager.unregisterTorchCallback(callback);
+            } catch (RuntimeException ignored) {
+            }
+        }
+        listener = null;
     }
 }

@@ -1,13 +1,17 @@
 # Flashlight
 
-A minimal Android flashlight app with a subtle night-blue interface.
+A minimal Android flashlight app with a large central torch.
 
-- Realistic torch icon without a flame
-- Radial intensity dial with a progressive halo and Chinese level labels
-- Continuous torch lighting without pulsing
-- Manual Off zone and saved slider position
+- Large top-oriented torch button in the center
+- Torch turns on when the app opens
+- Tap the torch to toggle it
 - Torch turns off when the app is backgrounded
-- Requires Android 13 or newer
+- No slider
+
+## Privacy
+
+- No camera, network, location, contacts, or analytics permissions
+- No personal data collection
 
 ## Build
 
@@ -35,4 +39,4 @@ Release builds use R8 and resource shrinking. ABI-specific APKs and a universal 
 
 ## 中文
 
-图标为无火焰的真实感手电筒，位于下方中央。界面采用夜蓝渐变背景、径向强度转盘和渐变黄色光晕，带有轻微过渡动画，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。
+应用打开时手电筒自动开启，点击中央手电筒可开关，离开应用时自动关闭。无滑块，无个人数据收集。
