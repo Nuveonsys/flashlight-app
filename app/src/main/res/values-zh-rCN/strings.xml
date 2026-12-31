@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">手电筒</string>
-    <string name="high">高</string>
-    <string name="medium">中</string>
-    <string name="low">低</string>
-    <string name="off">关</string>
-    <string name="slider_content_description">手电筒亮度</string>
-    <string name="torch_unavailable">此设备没有可用的手电筒。</string>
-    <string name="torch_error">无法控制手电筒。</string>
-    <string name="torch_continuous_only">此设备不支持亮度控制，灯将持续亮起。</string>
+    <string name="app_name">Prakashit Bhavah</string>
+    <string name="torch_off">手电筒关</string>
+    <string name="torch_on">手电筒开</string>
+    <string name="torch_unavailable">后置手电筒不可用</string>
+    <string name="torch_error">无法控制手电筒</string>
+    <string name="toggle_torch">切换手电筒</string>
+    <string name="monitoring_paused">监控已暂停</string>
+    <string name="monitoring_active">监控已启动</string>
+    <string name="start_monitoring">开始监控</string>
+    <string name="stop_monitoring">停止监控</string>
+    <string name="gesture_settings">手势设置</string>
+    <string name="gesture_control">手势控制</string>
+    <string name="haptic_feedback">触感反馈</string>
+    <string name="pocket_protection">口袋保护</string>
+    <string name="sensitivity">灵敏度</string>
+    <string name="cooldown">冷却时间</string>
+    <string name="sensitivity_value">灵敏度：%1$d%%</string>
+    <string name="cooldown_value">冷却时间：%1$d 毫秒</string>
+    <string name="privacy_note">传感器数据仅保存在本机，不会存储或共享。</string>
+    <string name="notification_channel">ChopTorch监控</string>
+    <string name="notification_title">ChopTorch监控</string>
+    <string name="notification_text">双chop手势正在监听</string>
 </resources>
