@@ -2,8 +2,8 @@
 
 A minimal Android flashlight app with a subtle night-blue interface.
 
-- Adaptive classical flashlight icon
-- Centered slider with a continuous orange-yellow fire gradient and Chinese intensity labels
+- Minimalist torch icon with a yellow halo
+- Radial intensity dial with a progressive halo and Chinese level labels
 - Continuous torch lighting without pulsing
 - Manual Off zone and saved slider position
 - Torch turns off when the app is backgrounded
@@ -31,4 +31,4 @@ Release builds use R8 and resource shrinking. ABI-specific APKs and a universal 
 
 ## 中文
 
-界面采用夜蓝渐变背景、居中火焰渐变滑块和中文亮度标签，带有轻微过渡动画，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。
+界面采用夜蓝渐变背景、径向强度转盘和渐变黄色光晕，带有轻微过渡动画，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。

@@ -4,8 +4,10 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Bundle;
 import android.util.AttributeSet;
@@ -16,6 +18,8 @@ import android.view.animation.DecelerateInterpolator;
 
 public class IntensitySlider extends View {
     public static final float OFF_ZONE = 0.05f;
+    private static final float START_ANGLE = 135f;
+    private static final float SWEEP_ANGLE = 270f;
 
     public interface OnPositionChangedListener {
         void onPositionChanged(float position);
@@ -23,7 +27,10 @@ public class IntensitySlider extends View {
 
     private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint activePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint thumbPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint torchPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint flamePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint indicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint levelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private float density;
@@ -52,11 +59,13 @@ public class IntensitySlider extends View {
         density = getResources().getDisplayMetrics().density;
         trackPaint.setColor(getResources().getColor(R.color.track, getContext().getTheme()));
         trackPaint.setStyle(Paint.Style.STROKE);
-        trackPaint.setStrokeWidth(6 * density);
+        trackPaint.setStrokeWidth(8 * density);
         trackPaint.setStrokeCap(Paint.Cap.ROUND);
         activePaint.setStyle(Paint.Style.STROKE);
         activePaint.setStrokeCap(Paint.Cap.ROUND);
-        thumbPaint.setStyle(Paint.Style.FILL);
+        torchPaint.setStyle(Paint.Style.FILL);
+        flamePaint.setStyle(Paint.Style.FILL);
+        indicatorPaint.setStyle(Paint.Style.FILL);
         levelPaint.setColor(getResources().getColor(R.color.text_secondary, getContext().getTheme()));
         levelPaint.setTextAlign(Paint.Align.CENTER);
         levelPaint.setTextSize(28 * getResources().getDisplayMetrics().scaledDensity);
@@ -121,20 +130,18 @@ public class IntensitySlider extends View {
         activeAnimator.start();
     }
 
-    private float trackX() {
+    private float centerX() {
         return (getPaddingLeft() + getWidth() - getPaddingRight()) / 2f;
     }
 
-    private float trackTop() {
-        return getPaddingTop() + (getHeight() - getPaddingTop() - getPaddingBottom()) * 0.22f;
+    private float centerY() {
+        return (getPaddingTop() + getHeight() - getPaddingBottom()) / 2f;
     }
 
-    private float trackBottom() {
-        return getPaddingTop() + (getHeight() - getPaddingTop() - getPaddingBottom()) * 0.88f;
-    }
-
-    private float thumbY() {
-        return trackBottom() - position * (trackBottom() - trackTop());
+    private float radius() {
+        float availableWidth = getWidth() - getPaddingLeft() - getPaddingRight();
+        float availableHeight = getHeight() - getPaddingTop() - getPaddingBottom();
+        return Math.min(availableWidth, availableHeight) * 0.30f;
     }
 
     private float getBrightness() {
@@ -170,52 +177,93 @@ public class IntensitySlider extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        float top = trackTop();
-        float bottom = trackBottom();
-        if (bottom <= top) {
+        float cx = centerX();
+        float cy = centerY();
+        float r = radius();
+        if (r <= 0f) {
             return;
         }
-        float x = trackX();
-        float thumbY = thumbY();
-        float offY = bottom - OFF_ZONE * (bottom - top);
+        float brightness = getBrightness();
         boolean illuminated = active && position > OFF_ZONE;
-        float visualIntensity = illuminated ? activeAmount : 0f;
+        float activation = illuminated ? activeAmount : 0f;
+        float haloIntensity = brightness * activation;
         int secondary = getResources().getColor(R.color.text_secondary, getContext().getTheme());
-        int fire = getResources().getColor(R.color.fire_high, getContext().getTheme());
-        canvas.drawLine(x, top, x, bottom, trackPaint);
-        if (visualIntensity > 0f && thumbY < offY) {
-            int lowColor = getResources().getColor(R.color.fire_low, getContext().getTheme());
-            int highColor = getResources().getColor(R.color.fire_high, getContext().getTheme());
-            activePaint.setShader(new LinearGradient(x, offY, x, thumbY, lowColor, highColor, Shader.TileMode.CLAMP));
-            activePaint.setStrokeWidth(18 * density);
-            activePaint.setAlpha((int) (36 * visualIntensity));
-            canvas.drawLine(x, offY, x, thumbY, activePaint);
-            activePaint.setStrokeWidth(10 * density);
-            activePaint.setAlpha((int) (255 * visualIntensity));
-            canvas.drawLine(x, offY, x, thumbY, activePaint);
+        int fireLow = getResources().getColor(R.color.fire_low, getContext().getTheme());
+        int fireHigh = getResources().getColor(R.color.fire_high, getContext().getTheme());
+        if (haloIntensity > 0f) {
+            float haloCenterY = cy - 8 * density;
+            float haloRadius = (36f + 64f * haloIntensity) * density;
+            int centerColor = Color.argb((int) (200 * haloIntensity), 255, 224, 130);
+            int middleColor = Color.argb((int) (90 * haloIntensity), 255, 170, 0);
+            int edgeColor = Color.argb(0, 255, 170, 0);
+            haloPaint.setShader(new RadialGradient(
+                    cx, haloCenterY, haloRadius,
+                    new int[]{centerColor, middleColor, edgeColor},
+                    new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawCircle(cx, haloCenterY, haloRadius, haloPaint);
         }
-        float centerX = getWidth() / 2f;
-        levelPaint.setColor(blendColors(secondary, fire, visualIntensity));
-        canvas.drawText(getCurrentLevel(), centerX, top - 56 * density, levelPaint);
-        canvas.drawText(Math.round(getBrightness() * 100) + "%", centerX, top - 24 * density, textPaint);
-        thumbPaint.setStyle(Paint.Style.FILL);
-        thumbPaint.setColor(blendColors(getResources().getColor(R.color.thumb_off, getContext().getTheme()), fire, visualIntensity));
-        canvas.drawCircle(x, thumbY, 22 * density, thumbPaint);
+        RectF arcBounds = new RectF(cx - r, cy - r, cx + r, cy + r);
+        canvas.drawArc(arcBounds, START_ANGLE, SWEEP_ANGLE, false, trackPaint);
+        if (illuminated && position > OFF_ZONE) {
+            float activeStart = START_ANGLE + OFF_ZONE * SWEEP_ANGLE;
+            float activeSweep = (position - OFF_ZONE) * SWEEP_ANGLE;
+            if (activeSweep > 0f) {
+                activePaint.setColor(blendColors(fireLow, fireHigh, brightness));
+                activePaint.setStrokeWidth(20 * density);
+                activePaint.setAlpha((int) (36 * activation));
+                canvas.drawArc(arcBounds, activeStart, activeSweep, false, activePaint);
+                activePaint.setStrokeWidth(10 * density);
+                activePaint.setAlpha((int) (255 * activation));
+                canvas.drawArc(arcBounds, activeStart, activeSweep, false, activePaint);
+            }
+        }
+        double indicatorRadians = Math.toRadians(START_ANGLE + position * SWEEP_ANGLE);
+        float indicatorX = cx + r * (float) Math.cos(indicatorRadians);
+        float indicatorY = cy + r * (float) Math.sin(indicatorRadians);
+        indicatorPaint.setStyle(Paint.Style.FILL);
+        indicatorPaint.setColor(blendColors(getResources().getColor(R.color.thumb_off, getContext().getTheme()), fireHigh, haloIntensity));
+        canvas.drawCircle(indicatorX, indicatorY, 12 * density, indicatorPaint);
         if (!illuminated) {
-            thumbPaint.setStyle(Paint.Style.STROKE);
-            thumbPaint.setStrokeWidth(2 * density);
-            thumbPaint.setColor(secondary);
-            canvas.drawCircle(x, thumbY, 22 * density, thumbPaint);
+            indicatorPaint.setStyle(Paint.Style.STROKE);
+            indicatorPaint.setStrokeWidth(2 * density);
+            indicatorPaint.setColor(secondary);
+            canvas.drawCircle(indicatorX, indicatorY, 12 * density, indicatorPaint);
         }
+        float bodyWidth = 18 * density;
+        float bodyHeight = 42 * density;
+        float bodyTop = cy + 2 * density;
+        torchPaint.setColor(blendColors(secondary, fireHigh, haloIntensity));
+        canvas.drawRoundRect(
+                new RectF(cx - bodyWidth / 2f, bodyTop, cx + bodyWidth / 2f, bodyTop + bodyHeight),
+                bodyWidth / 2f, bodyWidth / 2f, torchPaint);
+        flamePaint.setColor(blendColors(secondary, fireHigh, haloIntensity));
+        Path flame = new Path();
+        flame.moveTo(cx, cy - 30 * density);
+        flame.cubicTo(cx + 12 * density, cy - 18 * density, cx + 10 * density, cy - 6 * density, cx, cy - 2 * density);
+        flame.cubicTo(cx - 10 * density, cy - 6 * density, cx - 12 * density, cy - 18 * density, cx, cy - 30 * density);
+        canvas.drawPath(flame, flamePaint);
+        float levelBaseline = cy + r + 44 * density;
+        levelPaint.setColor(blendColors(secondary, fireHigh, haloIntensity));
+        canvas.drawText(getCurrentLevel(), cx, levelBaseline, levelPaint);
+        canvas.drawText(Math.round(brightness * 100) + "%", cx, levelBaseline + 28 * density, textPaint);
     }
 
-    private void updateFromY(float y) {
-        float top = trackTop();
-        float bottom = trackBottom();
-        if (bottom <= top) {
+    private void updateFromTouch(float x, float y) {
+        float dx = x - centerX();
+        float dy = y - centerY();
+        if ((float) Math.hypot(dx, dy) < radius() * 0.25f) {
             return;
         }
-        setPosition((bottom - y) / (bottom - top));
+        float angle = (float) Math.toDegrees(Math.atan2(dy, dx));
+        float normalized = (angle + 360f) % 360f;
+        float relative = (normalized - START_ANGLE + 360f) % 360f;
+        float newPosition;
+        if (relative <= SWEEP_ANGLE) {
+            newPosition = relative / SWEEP_ANGLE;
+        } else {
+            newPosition = relative > 315f ? 0f : 1f;
+        }
+        setPosition(newPosition);
     }
 
     @Override
@@ -228,13 +276,13 @@ public class IntensitySlider extends View {
                 if (getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                updateFromY(event.getY());
+                updateFromTouch(event.getX(), event.getY());
                 return true;
             case MotionEvent.ACTION_MOVE:
-                updateFromY(event.getY());
+                updateFromTouch(event.getX(), event.getY());
                 return true;
             case MotionEvent.ACTION_UP:
-                updateFromY(event.getY());
+                updateFromTouch(event.getX(), event.getY());
                 performClick();
                 if (getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(false);
