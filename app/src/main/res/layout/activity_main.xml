@@ -1,7 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.nuveonsys.flashlight.IntensitySlider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/intensity_slider"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:padding="24dp" />
+    android:background="@drawable/background_night"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/app_name"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp" />
+
+        <FrameLayout
+            android:layout_width="280dp"
+            android:layout_height="280dp"
+            android:layout_marginTop="32dp">
+
+            <View
+                android:id="@+id/torch_halo"
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                android:background="@drawable/torch_halo"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/torch_button"
+                android:layout_width="240dp"
+                android:layout_height="240dp"
+                android:layout_gravity="center"
+                android:background="@null"
+                android:contentDescription="@string/toggle_torch"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_torch_large" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/torch_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/torch_off"
+            android:textColor="@color/text_secondary"
+            android:textSize="20sp" />
+    </LinearLayout>
+</FrameLayout>

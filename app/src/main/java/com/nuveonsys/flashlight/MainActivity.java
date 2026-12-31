@@ -1,48 +1,30 @@
 package com.nuveonsys.flashlight;
 
 import android.app.Activity;
-import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String PREFS_NAME = "flashlight_preferences";
-    private static final String KEY_SLIDER_POSITION = "slider_position";
-
     private TorchController torchController;
-    private IntensitySlider slider;
-    private SharedPreferences preferences;
-    private boolean errorShown;
+    private ImageButton torchButton;
+    private View torchHalo;
+    private TextView torchStatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        slider = findViewById(R.id.intensity_slider);
-        preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        slider.restorePosition(preferences.getFloat(KEY_SLIDER_POSITION, 0f));
         torchController = new TorchController(this);
-        if (!torchController.isAvailable()) {
-            slider.setEnabled(false);
-            Toast.makeText(this, R.string.torch_unavailable, Toast.LENGTH_LONG).show();
-        } else if (!torchController.isStrengthSupported()) {
-            Toast.makeText(this, R.string.torch_continuous_only, Toast.LENGTH_LONG).show();
-        }
-        slider.setOnPositionChangedListener(position -> {
-            if (position <= IntensitySlider.OFF_ZONE) {
-                torchController.turnOff();
-                errorShown = false;
-                return;
-            }
-            float brightness = (position - IntensitySlider.OFF_ZONE) / (1f - IntensitySlider.OFF_ZONE);
-            if (torchController.setBrightness(brightness)) {
-                errorShown = false;
-            } else {
-                slider.setActive(false);
-                if (!errorShown) {
-                    errorShown = true;
-                    Toast.makeText(this, R.string.torch_error, Toast.LENGTH_SHORT).show();
-                }
+        torchButton = findViewById(R.id.torch_button);
+        torchHalo = findViewById(R.id.torch_halo);
+        torchStatus = findViewById(R.id.torch_status);
+        torchController.setOnTorchStateChangedListener(this::updateTorchUi);
+        torchButton.setOnClickListener(v -> {
+            if (!torchController.toggle()) {
+                Toast.makeText(this, R.string.torch_error, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -50,20 +32,29 @@ public class MainActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
-        slider.setActive(false);
+        torchController.turnOn();
     }
 
     @Override
     protected void onStop() {
-        preferences.edit().putFloat(KEY_SLIDER_POSITION, slider.getPosition()).apply();
         torchController.turnOff();
-        slider.setActive(false);
         super.onStop();
     }
 
     @Override
     protected void onDestroy() {
-        torchController.release();
+        torchController.close();
         super.onDestroy();
+    }
+
+    private void updateTorchUi(boolean enabled, boolean available) {
+        torchButton.setEnabled(available);
+        torchHalo.setVisibility(enabled && available ? View.VISIBLE : View.GONE);
+        torchButton.setAlpha(enabled && available ? 1f : 0.45f);
+        if (!available) {
+            torchStatus.setText(R.string.torch_unavailable);
+        } else {
+            torchStatus.setText(enabled ? R.string.torch_on : R.string.torch_off);
+        }
     }
 }
