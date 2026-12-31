@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">手电筒</string>
-    <string name="torch_on">手电筒开</string>
-    <string name="torch_off">手电筒关</string>
-    <string name="torch_unavailable">后置手电筒不可用</string>
-    <string name="torch_error">无法控制手电筒</string>
+    <string name="torch_on">ON</string>
+    <string name="torch_off">OFF</string>
     <string name="toggle_torch">切换手电筒</string>
 </resources>

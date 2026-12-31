@@ -2,33 +2,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="240dp"
     android:height="240dp"
-    android:viewportWidth="240"
-    android:viewportHeight="240">
+    android:viewportWidth="20"
+    android:viewportHeight="20">
     <path
-        android:fillColor="#FFB0BEC5"
-        android:pathData="M70,20 L170,20 L170,50 L70,50 Z" />
-    <path
-        android:fillColor="#FFFFE082"
-        android:pathData="M82,28 L158,28 L158,44 L82,44 Z" />
-    <path
-        android:fillColor="#FF78909C"
-        android:pathData="M70,50 L170,50 L150,100 L90,100 Z" />
-    <path
-        android:fillColor="#FFB0BEC5"
-        android:pathData="M82,58 L158,58 L146,88 L94,88 Z" />
-    <path
-        android:fillColor="#FF455A64"
-        android:pathData="M90,100 L150,100 L150,200 Q150,214 136,214 L104,214 Q90,214 90,200 Z" />
-    <path
-        android:fillColor="#FF78909C"
-        android:pathData="M104,108 L116,108 L116,200 L104,200 Z" />
-    <path
-        android:fillColor="#FF263238"
-        android:pathData="M90,130 L150,130 L150,134 L90,134 Z M90,150 L150,150 L150,154 L90,154 Z M90,170 L150,170 L150,174 L90,174 Z" />
-    <path
-        android:fillColor="#FF263238"
-        android:pathData="M90,200 L150,200 L150,214 L90,214 Z" />
-    <path
-        android:fillColor="#FFFFB300"
-        android:pathData="M150,116 L162,116 L162,140 L150,140 Z" />
+        android:fillColor="@color/torch_accent"
+        android:pathData="M17.115,2.884c-1.676-1.676-3.779-2.288-4.449-1.618L9.97,3.962C9.561,4.372,9.204,5.741,9.368,7.126l-8.161,8.161c-0.484,0.484-0.092,1.66,0.876,2.629c0.968,0.969,2.146,1.359,2.629,0.877l8.161-8.162c1.386,0.164,2.755-0.193,3.164-0.601l2.696-2.697C19.403,6.663,18.791,4.559,17.115,2.884z M8.141,11.039C7.768,10.667,7.89,9.943,8.41,9.422c0.521-0.521,1.246-0.643,1.618-0.27c0.372,0.371,0.251,1.097-0.27,1.617C9.237,11.291,8.513,11.412,8.141,11.039z M14.891,5.108c-1.298-1.297-1.623-3.01-1.508-3.125c0.115-0.116,1.76,0.277,3.059,1.575c1.298,1.298,1.688,2.946,1.575,3.059C17.905,6.729,16.188,6.407,14.891,5.108z" />
 </vector>

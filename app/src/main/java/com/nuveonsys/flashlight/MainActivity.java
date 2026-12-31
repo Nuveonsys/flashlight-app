@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public class MainActivity extends Activity {
     private TorchController torchController;
@@ -22,11 +21,7 @@ public class MainActivity extends Activity {
         torchHalo = findViewById(R.id.torch_halo);
         torchStatus = findViewById(R.id.torch_status);
         torchController.setOnTorchStateChangedListener(this::updateTorchUi);
-        torchButton.setOnClickListener(v -> {
-            if (!torchController.toggle()) {
-                Toast.makeText(this, R.string.torch_error, Toast.LENGTH_SHORT).show();
-            }
-        });
+        torchButton.setOnClickListener(v -> torchController.toggle());
     }
 
     @Override
@@ -48,13 +43,10 @@ public class MainActivity extends Activity {
     }
 
     private void updateTorchUi(boolean enabled, boolean available) {
+        boolean on = enabled && available;
         torchButton.setEnabled(available);
-        torchHalo.setVisibility(enabled && available ? View.VISIBLE : View.GONE);
-        torchButton.setAlpha(enabled && available ? 1f : 0.45f);
-        if (!available) {
-            torchStatus.setText(R.string.torch_unavailable);
-        } else {
-            torchStatus.setText(enabled ? R.string.torch_on : R.string.torch_off);
-        }
+        torchHalo.setVisibility(on ? View.VISIBLE : View.GONE);
+        torchButton.setAlpha(on ? 1f : 0.45f);
+        torchStatus.setText(on ? R.string.torch_on : R.string.torch_off);
     }
 }

@@ -12,4 +12,5 @@
     <color name="metal_light">#FFB0BEC5</color>
     <color name="metal_dark">#FF455A64</color>
     <color name="metal_deep">#FF263238</color>
+    <color name="torch_accent">#FF6F87A8</color>
 </resources>

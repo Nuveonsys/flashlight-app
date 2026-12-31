@@ -2,33 +2,15 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#1AFFE082"
-        android:pathData="M54,24 C70.57,24 84,37.43 84,54 C84,70.57 70.57,84 54,84 C37.43,84 24,70.57 24,54 C24,37.43 37.43,24 54,24 Z" />
-    <path
-        android:fillColor="#33FFB300"
-        android:pathData="M54,31 C66.7,31 77,41.3 77,54 C77,66.7 66.7,77 54,77 C41.3,77 31,66.7 31,54 C31,41.3 41.3,31 54,31 Z" />
-    <path
-        android:fillColor="#66FFE082"
-        android:pathData="M54,38 C62.84,38 70,45.16 70,54 C70,62.84 62.84,70 54,70 C45.16,70 38,62.84 38,54 C38,45.16 45.16,38 54,38 Z" />
-    <path
-        android:fillColor="#FF455A64"
-        android:pathData="M44,54 L64,54 L64,82 Q64,86 60,86 L48,86 Q44,86 44,82 Z" />
-    <path
-        android:fillColor="#FF263238"
-        android:pathData="M44,82 L64,82 L64,86 L44,86 Z" />
-    <path
-        android:fillColor="#FF78909C"
-        android:pathData="M36,38 L72,38 L64,54 L44,54 Z" />
-    <path
-        android:fillColor="#FFB0BEC5"
-        android:pathData="M36,30 L72,30 L72,38 L36,38 Z" />
-    <path
-        android:fillColor="#FFFFE082"
-        android:pathData="M40,33 L68,33 L68,37 L40,37 Z" />
-    <path
-        android:fillColor="#FFFFB300"
-        android:pathData="M64,58 L69,58 L69,66 L64,66 Z" />
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group
+        android:scaleX="0.6"
+        android:scaleY="0.6"
+        android:translateX="4"
+        android:translateY="4">
+        <path
+            android:fillColor="@color/torch_accent"
+            android:pathData="M17.115,2.884c-1.676-1.676-3.779-2.288-4.449-1.618L9.97,3.962C9.561,4.372,9.204,5.741,9.368,7.126l-8.161,8.161c-0.484,0.484-0.092,1.66,0.876,2.629c0.968,0.969,2.146,1.359,2.629,0.877l8.161-8.162c1.386,0.164,2.755-0.193,3.164-0.601l2.696-2.697C19.403,6.663,18.791,4.559,17.115,2.884z M8.141,11.039C7.768,10.667,7.89,9.943,8.41,9.422c0.521-0.521,1.246-0.643,1.618-0.27c0.372,0.371,0.251,1.097-0.27,1.617C9.237,11.291,8.513,11.412,8.141,11.039z M14.891,5.108c-1.298-1.297-1.623-3.01-1.508-3.125c0.115-0.116,1.76,0.277,3.059,1.575c1.298,1.298,1.688,2.946,1.575,3.059C17.905,6.729,16.188,6.407,14.891,5.108z" />
+    </group>
 </vector>
