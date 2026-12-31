@@ -8,4 +8,5 @@
     <string name="slider_content_description">手电筒亮度</string>
     <string name="torch_unavailable">此设备没有可用的手电筒。</string>
     <string name="torch_error">无法控制手电筒。</string>
+    <string name="torch_continuous_only">此设备不支持亮度控制，灯将持续亮起。</string>
 </resources>

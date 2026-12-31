@@ -25,6 +25,8 @@ public class MainActivity extends Activity {
         if (!torchController.isAvailable()) {
             slider.setEnabled(false);
             Toast.makeText(this, R.string.torch_unavailable, Toast.LENGTH_LONG).show();
+        } else if (!torchController.isStrengthSupported()) {
+            Toast.makeText(this, R.string.torch_continuous_only, Toast.LENGTH_LONG).show();
         }
         slider.setOnPositionChangedListener(position -> {
             if (position <= IntensitySlider.OFF_ZONE) {

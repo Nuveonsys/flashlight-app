@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flashlight</string>
-    <string name="high">High</string>
-    <string name="medium">Medium</string>
-    <string name="low">Low</string>
-    <string name="off">Off</string>
-    <string name="slider_content_description">Flashlight intensity</string>
-    <string name="torch_unavailable">No flashlight is available on this device.</string>
-    <string name="torch_error">Could not control the flashlight.</string>
+    <string name="app_name">手电筒</string>
+    <string name="high">高</string>
+    <string name="medium">中</string>
+    <string name="low">低</string>
+    <string name="off">关</string>
+    <string name="slider_content_description">手电筒亮度</string>
+    <string name="torch_unavailable">此设备没有可用的手电筒。</string>
+    <string name="torch_error">无法控制手电筒。</string>
+    <string name="torch_continuous_only">此设备不支持亮度控制，灯将持续亮起。</string>
 </resources>
