@@ -2,7 +2,7 @@
 
 A minimal Android flashlight app with a subtle night-blue interface.
 
-- Minimalist torch icon with a yellow halo
+- Realistic torch icon without a flame
 - Radial intensity dial with a progressive halo and Chinese level labels
 - Continuous torch lighting without pulsing
 - Manual Off zone and saved slider position
@@ -27,8 +27,10 @@ Release builds use R8 and resource shrinking. ABI-specific APKs and a universal 
 
 ## Install
 
-**[Download the debug-signed APK / 下载调试签名 APK](apk/flashlight.apk)**
+**[Download the updated debug-signed APK / 下载更新后的调试签名 APK](apk/flashlight.apk)**
+
+[Icon mockup / 图标预览](docs/torch-icon-mockup.png)
 
 ## 中文
 
-界面采用夜蓝渐变背景、径向强度转盘和渐变黄色光晕，带有轻微过渡动画，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。
+图标为无火焰的真实感手电筒，位于下方中央。界面采用夜蓝渐变背景、径向强度转盘和渐变黄色光晕，带有轻微过渡动画，灯光连续不闪烁。滑块底部可手动关灯，应用会记住滑块位置。

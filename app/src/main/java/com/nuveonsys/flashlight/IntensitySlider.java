@@ -29,7 +29,7 @@ public class IntensitySlider extends View {
     private final Paint activePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint torchPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint flamePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint darkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint indicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint levelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -64,7 +64,7 @@ public class IntensitySlider extends View {
         activePaint.setStyle(Paint.Style.STROKE);
         activePaint.setStrokeCap(Paint.Cap.ROUND);
         torchPaint.setStyle(Paint.Style.FILL);
-        flamePaint.setStyle(Paint.Style.FILL);
+        darkPaint.setStyle(Paint.Style.FILL);
         indicatorPaint.setStyle(Paint.Style.FILL);
         levelPaint.setColor(getResources().getColor(R.color.text_secondary, getContext().getTheme()));
         levelPaint.setTextAlign(Paint.Align.CENTER);
@@ -229,23 +229,58 @@ public class IntensitySlider extends View {
             indicatorPaint.setColor(secondary);
             canvas.drawCircle(indicatorX, indicatorY, 12 * density, indicatorPaint);
         }
-        float bodyWidth = 18 * density;
-        float bodyHeight = 42 * density;
-        float bodyTop = cy + 2 * density;
-        torchPaint.setColor(blendColors(secondary, fireHigh, haloIntensity));
-        canvas.drawRoundRect(
-                new RectF(cx - bodyWidth / 2f, bodyTop, cx + bodyWidth / 2f, bodyTop + bodyHeight),
-                bodyWidth / 2f, bodyWidth / 2f, torchPaint);
-        flamePaint.setColor(blendColors(secondary, fireHigh, haloIntensity));
-        Path flame = new Path();
-        flame.moveTo(cx, cy - 30 * density);
-        flame.cubicTo(cx + 12 * density, cy - 18 * density, cx + 10 * density, cy - 6 * density, cx, cy - 2 * density);
-        flame.cubicTo(cx - 10 * density, cy - 6 * density, cx - 12 * density, cy - 18 * density, cx, cy - 30 * density);
-        canvas.drawPath(flame, flamePaint);
+        drawFlashlight(canvas, cx, cy + 12 * density, haloIntensity);
         float levelBaseline = cy + r + 44 * density;
         levelPaint.setColor(blendColors(secondary, fireHigh, haloIntensity));
         canvas.drawText(getCurrentLevel(), cx, levelBaseline, levelPaint);
         canvas.drawText(Math.round(brightness * 100) + "%", cx, levelBaseline + 28 * density, textPaint);
+    }
+
+    private void drawFlashlight(Canvas canvas, float cx, float top, float intensity) {
+        int secondary = getResources().getColor(R.color.text_secondary, getContext().getTheme());
+        int fireLow = getResources().getColor(R.color.fire_low, getContext().getTheme());
+        int fireHigh = getResources().getColor(R.color.fire_high, getContext().getTheme());
+        int metal = getResources().getColor(R.color.metal, getContext().getTheme());
+        int metalLight = getResources().getColor(R.color.metal_light, getContext().getTheme());
+        int metalDark = getResources().getColor(R.color.metal_dark, getContext().getTheme());
+        int metalDeep = getResources().getColor(R.color.metal_deep, getContext().getTheme());
+        torchPaint.setStyle(Paint.Style.FILL);
+        torchPaint.setColor(metalDark);
+        canvas.drawRoundRect(
+                new RectF(cx - 8 * density, top + 24 * density, cx + 8 * density, top + 56 * density),
+                4 * density, 4 * density, torchPaint);
+        torchPaint.setColor(metal);
+        canvas.drawRect(new RectF(cx - 4 * density, top + 26 * density, cx - 1 * density, top + 54 * density), torchPaint);
+        darkPaint.setStyle(Paint.Style.STROKE);
+        darkPaint.setStrokeWidth(2 * density);
+        darkPaint.setColor(metalDeep);
+        for (int i = 0; i < 3; i++) {
+            float y = top + (32 + i * 8) * density;
+            canvas.drawLine(cx - 8 * density, y, cx + 8 * density, y, darkPaint);
+        }
+        torchPaint.setColor(metalDeep);
+        canvas.drawRect(new RectF(cx - 8 * density, top + 52 * density, cx + 8 * density, top + 56 * density), torchPaint);
+        torchPaint.setColor(metal);
+        Path head = new Path();
+        head.moveTo(cx - 14 * density, top + 8 * density);
+        head.lineTo(cx + 14 * density, top + 8 * density);
+        head.lineTo(cx + 9 * density, top + 24 * density);
+        head.lineTo(cx - 9 * density, top + 24 * density);
+        head.close();
+        canvas.drawPath(head, torchPaint);
+        torchPaint.setColor(metalLight);
+        Path headHighlight = new Path();
+        headHighlight.moveTo(cx - 10 * density, top + 10 * density);
+        headHighlight.lineTo(cx + 10 * density, top + 10 * density);
+        headHighlight.lineTo(cx + 7 * density, top + 20 * density);
+        headHighlight.lineTo(cx - 7 * density, top + 20 * density);
+        headHighlight.close();
+        canvas.drawPath(headHighlight, torchPaint);
+        canvas.drawRect(new RectF(cx - 14 * density, top, cx + 14 * density, top + 8 * density), torchPaint);
+        torchPaint.setColor(blendColors(secondary, fireHigh, intensity));
+        canvas.drawRect(new RectF(cx - 10 * density, top + 2 * density, cx + 10 * density, top + 6 * density), torchPaint);
+        torchPaint.setColor(blendColors(metalLight, fireLow, intensity));
+        canvas.drawRect(new RectF(cx + 8 * density, top + 28 * density, cx + 12 * density, top + 36 * density), torchPaint);
     }
 
     private void updateFromTouch(float x, float y) {

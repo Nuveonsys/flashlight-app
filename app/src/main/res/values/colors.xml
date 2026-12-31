@@ -8,4 +8,8 @@
     <color name="fire_low">#FFFF7A00</color>
     <color name="fire_high">#FFFFE082</color>
     <color name="launcher_background">#FF0B1220</color>
+    <color name="metal">#FF78909C</color>
+    <color name="metal_light">#FFB0BEC5</color>
+    <color name="metal_dark">#FF455A64</color>
+    <color name="metal_deep">#FF263238</color>
 </resources>
